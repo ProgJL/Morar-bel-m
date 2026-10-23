@@ -14,7 +14,99 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      listings: {
+        Row: {
+          address: string
+          advertiser_name: string
+          area: number | null
+          bathrooms: number
+          bedrooms: number
+          created_at: string
+          deal: string
+          description: string
+          floor_plans: string[]
+          id: string
+          kind: string
+          neighborhood: string
+          owner_id: string | null
+          photos: string[]
+          price: number
+          property_type: string
+          status: string | null
+          title: string
+          whatsapp: string
+        }
+        Insert: {
+          address?: string
+          advertiser_name?: string
+          area?: number | null
+          bathrooms?: number
+          bedrooms?: number
+          created_at?: string
+          deal?: string
+          description?: string
+          floor_plans?: string[]
+          id?: string
+          kind: string
+          neighborhood: string
+          owner_id?: string | null
+          photos?: string[]
+          price: number
+          property_type?: string
+          status?: string | null
+          title: string
+          whatsapp: string
+        }
+        Update: {
+          address?: string
+          advertiser_name?: string
+          area?: number | null
+          bathrooms?: number
+          bedrooms?: number
+          created_at?: string
+          deal?: string
+          description?: string
+          floor_plans?: string[]
+          id?: string
+          kind?: string
+          neighborhood?: string
+          owner_id?: string | null
+          photos?: string[]
+          price?: number
+          property_type?: string
+          status?: string | null
+          title?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          account_type: string
+          company_name: string | null
+          created_at: string
+          full_name: string
+          id: string
+          phone: string
+        }
+        Insert: {
+          account_type?: string
+          company_name?: string | null
+          created_at?: string
+          full_name?: string
+          id: string
+          phone?: string
+        }
+        Update: {
+          account_type?: string
+          company_name?: string | null
+          created_at?: string
+          full_name?: string
+          id?: string
+          phone?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
