@@ -1,0 +1,11 @@
+{
+  "name": "Morar Belém — imóveis para alugar e comprar",
+  "short_name": "Morar Belém",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f4ec",
+  "theme_color": "#4a1838",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
