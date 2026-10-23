@@ -52,8 +52,8 @@ function NewListing() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!isValidBrPhone(f.whatsapp)) return toast.error("WhatsApp inválido. Use DDD + número.");
-    if (photos.length === 0) return toast.error("Adicione pelo menos uma foto");
+    if (!isValidBrPhone(f.whatsapp)) { toast.error("WhatsApp inválido. Use DDD + número."); return; }
+    if (photos.length === 0) { toast.error("Adicione pelo menos uma foto"); return; }
     setSaving(true);
     try {
       const photoUrls = await upload(user.id, photos);

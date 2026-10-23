@@ -82,7 +82,7 @@ function AuthPage() {
         {mode === "signup" && (
           <>
             <div className="grid grid-cols-2 gap-2">
-              {[["proprietario", "Sou proprietário"], ["construtora", "Sou construtora"]].map(([v, l]) => (
+              {([["proprietario", "Sou proprietário"], ["construtora", "Sou construtora"]] as const).map(([v, l]) => (
                 <button type="button" key={v} onClick={() => setForm({ ...form, account_type: v })}
                   className={`rounded-lg border p-3 text-sm font-semibold ${form.account_type === v ? "border-primary bg-primary text-primary-foreground" : ""}`}>
                   {l}

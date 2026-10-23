@@ -31,7 +31,7 @@ function Mine() {
   async function remove(id: string) {
     if (!confirm("Excluir este anúncio?")) return;
     const { error } = await supabase.from("listings").delete().eq("id", id);
-    if (error) return toast.error("Não foi possível excluir");
+    if (error) { toast.error("Não foi possível excluir"); return; }
     toast.success("Anúncio excluído");
     qc.invalidateQueries();
   }

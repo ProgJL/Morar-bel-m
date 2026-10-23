@@ -52,12 +52,12 @@ export type Listing = {
 };
 
 export type Filters = {
-  bairro?: string;
-  tipo?: "venda" | "aluguel";
-  min?: number;
-  max?: number;
-  quartos?: number;
-  categoria?: "imovel" | "empreendimento";
+  bairro?: string | undefined;
+  tipo?: "venda" | "aluguel" | undefined;
+  min?: number | undefined;
+  max?: number | undefined;
+  quartos?: number | undefined;
+  categoria?: "imovel" | "empreendimento" | undefined;
 };
 
 /** Empreendimentos são sempre de venda; "quartos" = mínimo de quartos. */

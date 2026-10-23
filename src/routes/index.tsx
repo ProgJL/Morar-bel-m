@@ -11,14 +11,17 @@ import hero from "@/assets/seed-3.jpg";
 const num = (v: unknown) => (v === undefined || v === "" || v === null || isNaN(Number(v)) ? undefined : Number(v));
 
 export const Route = createFileRoute("/")({
-  validateSearch: (s: Record<string, unknown>): Filters => ({
+  validateSearch: (raw: Record<string, unknown>): Filters => {
+    const s = raw as { [k: string]: unknown; bairro?: unknown; tipo?: unknown; categoria?: unknown; min?: unknown; max?: unknown; quartos?: unknown };
+    return {
     bairro: typeof s.bairro === "string" && s.bairro ? s.bairro : undefined,
     tipo: s.tipo === "venda" || s.tipo === "aluguel" ? s.tipo : undefined,
     categoria: s.categoria === "imovel" || s.categoria === "empreendimento" ? s.categoria : undefined,
     min: num(s.min),
     max: num(s.max),
     quartos: num(s.quartos),
-  }),
+  };
+  },
   head: () => ({
     meta: [
       { title: "Morar Belém — Imóveis para alugar e comprar em Belém" },
