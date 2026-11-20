@@ -1,0 +1,2 @@
+DROP POLICY "listing photos public read" ON storage.objects;
+CREATE POLICY "listing photos owner read" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'listing-photos' AND owner_id = (SELECT auth.uid()::text));

@@ -15,6 +15,13 @@
       "when": 1792759123489,
       "tag": "0001_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795142017885,
+      "tag": "0002_restrict_listing_photo_reads_to_owner",
+      "breakpoints": true
     }
   ]
 }
