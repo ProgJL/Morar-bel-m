@@ -1,0 +1,3 @@
+- [x] Tornar Meus anúncios acessível no celular e mostrar ações de gerenciamento.
+- [x] Permitir editar imóveis e empreendimentos, mantendo fotos e plantas existentes.
+- [x] Confirmar exclusões e verificar edição/exclusão com uma conta temporária.

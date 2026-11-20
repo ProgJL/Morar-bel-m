@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAnunciarRouteImport } from './routes/_authenticated/anunciar'
 import { Route as AuthenticatedMeusAnunciosRouteImport } from './routes/_authenticated/meus-anuncios'
 import { Route as ImovelIdRouteImport } from './routes/imovel.$id'
+import { Route as AuthenticatedEditarIdRouteImport } from './routes/_authenticated/editar.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const ImovelIdRoute = ImovelIdRouteImport.update({
   path: '/imovel/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedEditarIdRoute = AuthenticatedEditarIdRouteImport.update({
+  id: '/editar/$id',
+  path: '/editar/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/anunciar': typeof AuthenticatedAnunciarRoute
   '/meus-anuncios': typeof AuthenticatedMeusAnunciosRoute
   '/imovel/$id': typeof ImovelIdRoute
+  '/editar/$id': typeof AuthenticatedEditarIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/anunciar': typeof AuthenticatedAnunciarRoute
   '/meus-anuncios': typeof AuthenticatedMeusAnunciosRoute
   '/imovel/$id': typeof ImovelIdRoute
+  '/editar/$id': typeof AuthenticatedEditarIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -69,12 +77,25 @@ export interface FileRoutesById {
   '/_authenticated/anunciar': typeof AuthenticatedAnunciarRoute
   '/_authenticated/meus-anuncios': typeof AuthenticatedMeusAnunciosRoute
   '/imovel/$id': typeof ImovelIdRoute
+  '/_authenticated/editar/$id': typeof AuthenticatedEditarIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/anunciar' | '/meus-anuncios' | '/imovel/$id'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/anunciar'
+    | '/meus-anuncios'
+    | '/imovel/$id'
+    | '/editar/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/anunciar' | '/meus-anuncios' | '/imovel/$id'
+  to:
+    | '/'
+    | '/auth'
+    | '/anunciar'
+    | '/meus-anuncios'
+    | '/imovel/$id'
+    | '/editar/$id'
   id:
     | '__root__'
     | '/'
@@ -83,6 +104,7 @@ export interface FileRouteTypes {
     | '/_authenticated/anunciar'
     | '/_authenticated/meus-anuncios'
     | '/imovel/$id'
+    | '/_authenticated/editar/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -136,17 +158,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImovelIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/editar/$id': {
+      id: '/_authenticated/editar/$id'
+      path: '/editar/$id'
+      fullPath: '/editar/$id'
+      preLoaderRoute: typeof AuthenticatedEditarIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAnunciarRoute: typeof AuthenticatedAnunciarRoute
   AuthenticatedMeusAnunciosRoute: typeof AuthenticatedMeusAnunciosRoute
+  AuthenticatedEditarIdRoute: typeof AuthenticatedEditarIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAnunciarRoute: AuthenticatedAnunciarRoute,
   AuthenticatedMeusAnunciosRoute: AuthenticatedMeusAnunciosRoute,
+  AuthenticatedEditarIdRoute: AuthenticatedEditarIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

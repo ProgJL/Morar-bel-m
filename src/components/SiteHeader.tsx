@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Home, LogOut, Plus } from "lucide-react";
+import { Home, LogOut, Plus, LayoutList } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/hooks/use-session";
 import { supabase } from "@/integrations/supabase/client";
@@ -24,13 +24,13 @@ export function SiteHeader() {
           <span className="grid size-9 place-items-center rounded-lg bg-primary text-accent">
             <Home className="size-5" />
           </span>
-          <span className="font-display text-xl font-semibold text-primary">Morar Belém</span>
+          <span className="font-display text-base font-semibold text-primary sm:text-xl">Morar Belém</span>
         </Link>
         <nav className="flex items-center gap-2">
           {session ? (
             <>
-              <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-                <Link to="/meus-anuncios">Meus anúncios</Link>
+              <Button asChild variant="ghost" size="sm">
+                <Link to="/meus-anuncios" aria-label="Meus anúncios" title="Meus anúncios"><LayoutList className="size-4" /><span className="hidden sm:inline">Meus anúncios</span></Link>
               </Button>
               <Button asChild size="sm">
                 <Link to="/anunciar">

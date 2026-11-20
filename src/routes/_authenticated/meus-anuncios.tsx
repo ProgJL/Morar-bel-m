@@ -1,25 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { toast } from "sonner";
-import { Plus, Trash2 } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { ListingCard } from "@/components/ListingCard";
+import { ListingActions } from "@/components/ListingActions";
 import type { Listing } from "@/lib/listings";
 
 export const Route = createFileRoute("/_authenticated/meus-anuncios")({
-  head: () => ({ meta: [{ title: "Meus anúncios — Morar Belém" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Meus anúncios — Morar Belém" }, { name: "description", content: "Consulte, edite e exclua seus anúncios em Belém." }, { property: "og:title", content: "Meus anúncios — Morar Belém" }, { property: "og:description", content: "Gerencie seus imóveis e empreendimentos anunciados." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: Mine,
 });
 
 function Mine() {
   const { user } = Route.useRouteContext();
-  const qc = useQueryClient();
   const { data: profile } = useQuery({
     queryKey: ["profile", user.id],
     queryFn: async () => (await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle()).data,
   });
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, error } = useQuery({
     queryKey: ["mine", user.id],
     queryFn: async () => {
       const { data, error } = await supabase.from("listings").select("*").eq("owner_id", user.id).order("created_at", { ascending: false });
@@ -27,14 +26,6 @@ function Mine() {
       return data as Listing[];
     },
   });
-
-  async function remove(id: string) {
-    if (!confirm("Excluir este anúncio?")) return;
-    const { error } = await supabase.from("listings").delete().eq("id", id);
-    if (error) { toast.error("Não foi possível excluir"); return; }
-    toast.success("Anúncio excluído");
-    qc.invalidateQueries();
-  }
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
@@ -49,14 +40,13 @@ function Mine() {
       </div>
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {data?.map((l) => (
-          <div key={l.id} className="relative">
+          <div key={l.id} className="flex flex-col gap-3">
             <ListingCard l={l} />
-            <Button size="icon" variant="destructive" className="absolute right-3 top-3" onClick={() => remove(l.id)} aria-label="Excluir">
-              <Trash2 className="size-4" />
-            </Button>
+             <ListingActions listing={l} userId={user.id} />
           </div>
         ))}
       </div>
+      {error && <p className="py-6 text-destructive">Não foi possível carregar seus anúncios. Tente novamente.</p>}
       {!isLoading && data?.length === 0 && <p className="py-12 text-center text-muted-foreground">Você ainda não tem anúncios.</p>}
     </main>
   );

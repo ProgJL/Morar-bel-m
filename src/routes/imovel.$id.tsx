@@ -5,6 +5,8 @@ import { ArrowLeft, Bath, BedDouble, Building2, MapPin, MessageCircle, Ruler } f
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ListingActions } from "@/components/ListingActions";
+import { useSession } from "@/hooks/use-session";
 import { formatPrice, photoSrc, STATUS_LABEL, waLink, type Listing } from "@/lib/listings";
 
 export const Route = createFileRoute("/imovel/$id")({
@@ -43,6 +45,7 @@ function FloorPlan({ src }: { src: string }) {
 }
 
 function Detail() {
+  const { session } = useSession();
   const { id } = Route.useParams();
   const [idx, setIdx] = useState(0);
   const { data: l, isLoading } = useQuery({
@@ -74,6 +77,7 @@ function Detail() {
       <Link to="/" className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" /> Voltar à busca
       </Link>
+      <div className="mb-4"><ListingActions listing={l} userId={session?.user.id} onDetail /></div>
       <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
         <div>
           <div className="overflow-hidden rounded-2xl bg-muted">
