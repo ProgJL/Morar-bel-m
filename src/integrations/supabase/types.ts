@@ -36,6 +36,7 @@ export type Database = {
           title: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           advertiser_name?: string
@@ -89,6 +90,7 @@ export type Database = {
           id: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           account_type?: string
           company_name?: string | null
