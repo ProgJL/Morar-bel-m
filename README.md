@@ -1,38 +1,64 @@
-# Imóveis Belém
+# Morar Belém
 
-Quero um app e site para facilitar a divulgação e a busca de imóveis para aluguel e venda em Belém.
+Projeto acadêmico da equipe responsável pelo desenvolvimento de uma plataforma web para divulgação e busca de imóveis para venda e aluguel em Belém do Pará.
 
-Quem anuncia:
-- Construtoras e incorporadoras: anunciam empreendimentos com status (na planta, em obras ou pronto), endereço, fotos, plantas e preço "a partir de". Não informam disponibilidade por unidade. A página do empreendimento tem um botão para falar com a equipe de vendas.
-- Proprietários que já têm o imóvel: anunciam um imóvel avulso para venda ou aluguel, com contato direto.
+## Funcionalidades
 
-Quem busca: filtra por bairro, tipo (venda ou aluguel), faixa de preço e quartos, abre a página do imóvel ou do empreendimento e chama no WhatsApp.
+- Busca com filtros por bairro, venda ou aluguel, faixa de preço, quantidade mínima de quartos e categoria de anúncio.
+- Páginas de imóveis com fotos, endereço, descrição, características e contato direto pelo WhatsApp.
+- Empreendimentos de construtoras com status **Na planta**, **Em obras** ou **Pronto**, plantas baixas e preço **a partir de**, sem controle de disponibilidade por unidade.
+- Cadastro e login de anunciantes, com perfis de proprietário ou construtora e confirmação por e-mail.
+- Painel **Meus anúncios**, com criação, edição e exclusão dos anúncios do próprio usuário.
+- Controle de acesso aos anúncios e armazenamento privado de fotos, exibidas por links assinados.
+- Interface adaptada a computadores e celulares, com manifesto para instalação na tela inicial em navegadores compatíveis.
 
-Cadastro de anunciantes com login e verificação básica da conta por e-mail e telefone.
+## Dados de demonstração
 
-O projeto funciona como site e pode ser instalado no celular como app.
+O projeto recebeu 30 anúncios de exemplo para testes e apresentação acadêmica, distribuídos por bairros como Nazaré, Batista Campos, Umarizal, Marco e Pedreira.
 
-Incluir cerca de 30 anúncios de exemplo em bairros de Belém, como Nazaré, Batista Campos, Umarizal, Marco e Pedreira.
+Esses exemplos não representam ofertas reais: títulos, preços, endereços, características, nomes de anunciantes e contatos são fictícios; as fotos de exemplo foram geradas e as plantas são ilustrativas. Os bairros são reais, mas isso não confirma a existência dos imóveis anunciados. Não utilize os contatos desses exemplos para negociações.
 
-Prazo: a entrega é hoje até o fim do dia. Priorizar nesta ordem: busca e filtros, páginas de detalhe, cadastro de anúncio com login, página de empreendimento. Deixar de fora mapa, pagamento, chat interno e disponibilidade por unidade.
+Antes de disponibilizar o sistema para uso público real, os anúncios de demonstração devem ser removidos ou separados e claramente identificados. Essa observação se refere aos exemplos fornecidos pelo projeto, não aos anúncios cadastrados pelos usuários.
 
-This project was built with [Lovable](https://lovable.dev).
+## Acesso e instalação
 
-## Build with Lovable
+O sistema é acessado pelo navegador, sem necessidade de distribuição em lojas de aplicativos. Após a publicação, o endereço público do site poderá ser compartilhado com visitantes e anunciantes.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/4168bb63-856b-45c5-bd75-7469df447dc1).
+A instalação na tela inicial depende do suporte do navegador e do dispositivo. O projeto não inclui aplicativo nativo para Android ou iOS nem garante funcionamento sem conexão com a internet.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Limitações do escopo
 
-## Development
+- Não inclui mapa interativo, pagamentos, chat interno ou gestão de unidades individuais de empreendimentos.
+- O telefone é validado quanto ao formato; não há verificação de posse do número por código SMS.
+- O contato pelo WhatsApp utiliza um link de abertura de conversa, não uma integração de envio automático de mensagens.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Tecnologias
+
+- React 19 e TypeScript.
+- TanStack Start e TanStack Router.
+- TanStack Query.
+- Tailwind CSS 4 e componentes baseados em Radix UI.
+- Lovable Cloud para autenticação, banco de dados e armazenamento.
+- Vite para desenvolvimento e compilação.
+- Vitest e Testing Library para testes automatizados.
+
+## Desenvolvimento local
+
+Com o Bun instalado, clone este repositório e, dentro da pasta do projeto, execute:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
+
+A conexão com os serviços exige a configuração do ambiente autorizado da equipe. Não publique senhas, chaves privadas ou arquivos de ambiente no repositório.
+
+### Testes
+
+```sh
+bun run test
+```
+
+## Autoria
+
+Projeto desenvolvido e mantido pela equipe acadêmica responsável pelo **Morar Belém**.

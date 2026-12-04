@@ -1,3 +1,5 @@
 - [x] Tornar Meus anúncios acessível no celular e mostrar ações de gerenciamento.
 - [x] Permitir editar imóveis e empreendimentos, mantendo fotos e plantas existentes.
 - [x] Confirmar exclusões e verificar edição/exclusão com uma conta temporária.
+- [x] Atualizar a apresentação do projeto removendo o prompt inicial, o prazo interno e o convite para desenvolver no editor.
+- [x] Explicar os dados fictícios e confirmar como disponibilizar o site ao público, sem apagar anúncios.
